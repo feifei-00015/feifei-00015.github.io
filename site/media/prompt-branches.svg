@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 800" width="1000" height="800" fill="none">
+  <defs>
+    <linearGradient id="ink" x2=".35" y2="1">
+      <stop stop-color="#301a17"/><stop offset=".56" stop-color="#683220"/><stop offset="1" stop-color="#200f18"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".38" cy=".38" r=".66">
+      <stop stop-color="#ffce7c"/><stop offset=".44" stop-color="#f27c20" stop-opacity=".88"/><stop offset="1" stop-color="#b13a0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff1b5"/><stop offset=".22" stop-color="#ff901f" stop-opacity=".7"/><stop offset="1" stop-color="#fd650d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.6" fill="#ffdb9f" opacity=".32"/>
+    </pattern>
+    <g id="node">
+      <circle r="48" fill="url(#light)"/>
+      <circle r="15" fill="#8d3c17" stroke="#ffce80" stroke-width="3"/>
+      <circle r="8" fill="#fff3ce"/>
+    </g>
+    <g id="branch">
+      <path d="M-60 554H108C263 554 180 304 344 304H602C780 304 669 109 856 109H1060"/>
+      <path d="M-60 554H108C217 554 203 695 329 695H616C739 695 698 493 868 493H1060"/>
+      <path d="M-60 187H105C217 187 191 304 344 304M602 304C745 304 755 247 864 247H1060"/>
+      <path d="M-60 412H1060M545 412C734 412 753 628 884 628H1060"/>
+      <path d="M-60 72H291C421 72 300 304 518 304" stroke-dasharray="8 10"/>
+    </g>
+  </defs>
+  <path fill="url(#ink)" d="M0 0H1000V800H0z"/>
+  <path fill="url(#sun)" d="M0 0H1000V800H0z"/>
+  <g transform="rotate(-13 500 400)">
+    <path fill="url(#dots)" d="M-100-140H1100V940H-100z"/>
+    <use xlink:href="#branch" stroke="#ff7605" stroke-width="16" opacity=".13"/>
+    <use xlink:href="#branch" stroke="#ffcd85" stroke-width="3" opacity=".84"/>
+    <use xlink:href="#branch" y="10" stroke="#ffdb98" opacity=".48"/>
+    <use xlink:href="#node" x="105" y="187"/>
+    <use xlink:href="#node" x="291" y="72"/>
+    <use xlink:href="#node" x="108" y="554"/>
+    <use xlink:href="#node" x="237" y="412"/>
+    <use xlink:href="#node" x="395" y="695"/>
+    <use xlink:href="#node" x="856" y="109"/>
+    <use xlink:href="#node" x="864" y="247"/>
+    <use xlink:href="#node" x="884" y="628"/>
+    <use xlink:href="#node" x="789" y="412"/>
+    <use xlink:href="#node" x="616" y="695"/>
+  </g>
+</svg>

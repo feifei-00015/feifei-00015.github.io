@@ -1,6 +1,6 @@
 # Site code
 
-The website's source code lives in this folder. The project root keeps only a small `index.html` that opens `site/`; media and fonts stay in `../assets/`.
+The website's source code lives in this folder. The project root keeps only a small `index.html` that opens `site/`; project images live in `media/`, with other media and fonts in `../assets/`.
 
 | Path | Purpose |
 | --- | --- |
@@ -8,7 +8,7 @@ The website's source code lives in this folder. The project root keeps only a sm
 | `styles/` | CSS grouped by page section; loaded in the order listed in `index.html` |
 | `scripts/app.js` | Entry point and scroll/video coordination |
 | `scripts/taste.js` and `scripts/taste-effect.js` | Taste section and animated cards |
-| `scripts/mood.js`, `carousel.js`, `skills.js`, `lanyards.js` | Other page sections |
+| `scripts/projects.js`, `skills.js`, `lanyards.js` | Other page sections |
 | `scripts/math.js` | Shared math helpers |
 | `scripts/vendor/` | Local Three.js 0.179.1 ES modules and license |
 

@@ -1,7 +1,6 @@
 import { clamp, mix, range, smoothstep } from "./math.js";
 import { initTaste } from "./taste.js";
-import { initMood } from "./mood.js";
-import { initCarousel } from "./carousel.js";
+import "./projects.js";
 import { initSkills } from "./skills.js";
 import { initLanyards } from "./lanyards.js";
 
@@ -17,7 +16,7 @@ import { initLanyards } from "./lanyards.js";
   const videoLayer = document.querySelector("#videoLayer");
   const motionVideo = document.querySelector("#motionVideo");
   const reverseVideo = document.querySelector("#reverseVideo");
-  const introElements = [document.querySelector(".hero-copy")];
+  const intro = document.querySelector("#introUi");
   const profileTitle = document.querySelector(".profile-title");
   const profileBlocks = [...document.querySelectorAll(".profile-block")];
   const profileConnectors = [
@@ -49,25 +48,9 @@ import { initLanyards } from "./lanyards.js";
   let reverseIntent = 0;
   let lastReverseInput = 0;
   let touchY = 0;
-  const carousel = {
-    rotation: 0,
-    velocity: 0,
-    lastTime: 0,
-    visible: false,
-    dragActive: false,
-    dragX: 0,
-    dragY: 0,
-    dragDistance: 0,
-    pressedItem: null,
-    detailOpen: false,
-    detailAnimating: false,
-    selectedItem: null,
-  };
 
   const taste = initTaste(() => playbackState);
   const { marqueeTracks } = taste;
-  const mood = initMood(carousel, reducedMotion);
-  const projectCarousel = initCarousel(carousel, reducedMotion, mood.openProjectDetail);
   initSkills();
   const { lanyards, animateLanyards } = initLanyards(reducedMotion);
 
@@ -248,7 +231,8 @@ import { initLanyards } from "./lanyards.js";
         (playbackState === "ended" ? 0 : 1),
     );
 
-    introElements.forEach((element) => setIntroStyle(element, introFade));
+    setIntroStyle(intro, introFade);
+    if (intro.inert !== (introEase > 0.5)) intro.inert = introEase > 0.5;
     renderProfileBlock(profileTitle, progress, -1);
     profileConnectors.forEach((connector, index) => {
       const lineStart = 0.16 + index * 0.022;
@@ -499,13 +483,25 @@ import { initLanyards } from "./lanyards.js";
   window.addEventListener("touchmove", handleTouchMove, {
     passive: false,
   });
+  intro.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      // Direct navigation skips the scroll lock used during video playback.
+      playbackState = "ended";
+      tasteEnteredAt = performance.now() - TASTE_SETTLE_MS;
+      targetProgress = renderedProgress = 1;
+      document.querySelector(link.hash).scrollIntoView();
+      taste.loadMarqueeImages();
+      taste.showTasteEffect();
+    });
+  });
   window.addEventListener("scroll", updateTargetProgress, { passive: true });
   window.addEventListener(
     "resize",
     () => {
       positionTastePage();
       updateConnectorGeometry();
-      mood.renderMoodArcGallery();
       lanyards.forEach((controller) => controller.resize());
       updateTargetProgress();
     },
@@ -517,7 +513,5 @@ import { initLanyards } from "./lanyards.js";
   lanyards.forEach((controller) => controller.resize());
   updateTargetProgress();
   animationLoop();
-  requestAnimationFrame(projectCarousel.animateCarousel);
-  requestAnimationFrame(mood.animateMoodArc);
   requestAnimationFrame(animateLanyards);
 })();
