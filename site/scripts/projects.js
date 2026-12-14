@@ -103,5 +103,31 @@ function openProject(key) {
 }
 
 document.querySelectorAll(".work[data-project]").forEach((button) => {
-  button.addEventListener("click", () => openProject(button.dataset.project));
+  const preview = button.querySelector(".work-preview");
+  let timer;
+
+  function stopPreview() {
+    clearTimeout(timer);
+    preview.classList.remove("is-playing");
+    preview.pause();
+  }
+
+  button.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch" || detail.open || reducedMotion.matches || navigator.connection?.saveData) return;
+    timer = setTimeout(() => {
+      preview.src ||= preview.dataset.src;
+      preview.muted = true;
+      if (preview.readyState) preview.currentTime = 0;
+      preview.play().catch(() => {});
+    }, 100);
+  });
+  preview.addEventListener("playing", () => {
+    if (!preview.paused) preview.classList.add("is-playing");
+  });
+  button.addEventListener("pointerleave", stopPreview);
+  button.addEventListener("pointercancel", stopPreview);
+  button.addEventListener("click", () => {
+    stopPreview();
+    openProject(button.dataset.project);
+  });
 });

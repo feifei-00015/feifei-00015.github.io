@@ -62,7 +62,7 @@
   transition: transform .55s cubic-bezier(.2,.75,.3,1);
 }
 
-.work-bg, .work-art::after {
+.work-bg, .work-preview, .work-art::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -70,6 +70,16 @@
   object-fit: cover;
   transition: transform .7s ease;
 }
+
+.work-preview {
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.work-preview.is-playing { opacity: 1; }
+[data-project="mood"] .work-preview { object-position: 6% center; }
 
 .work-art::after {
   content: "";
