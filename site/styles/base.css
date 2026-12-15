@@ -58,8 +58,7 @@ a {
 .video-layer,
 .vignette,
 .grain,
-.taste-page,
-.marquee-page {
+.taste-page {
   position: absolute;
   inset: 0;
 }

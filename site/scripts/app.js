@@ -1,12 +1,12 @@
 import { clamp, mix, range, smoothstep } from "./math.js";
 import { initTaste } from "./taste.js";
 import "./projects.js";
+import { revealAwards } from "./awards.js";
 import { initSkills } from "./skills.js";
 import { initLanyards } from "./lanyards.js";
 
 (() => {
   const VIDEO_START = 0.5;
-  const GALLERY_START = 0.72;
   const TASTE_SETTLE_MS = 2000;
 
   const track = document.querySelector("#story");
@@ -27,7 +27,7 @@ import { initLanyards } from "./lanyards.js";
   });
   const download = document.querySelector(".download-cv");
   const tastePage = document.querySelector("#tastePage");
-  const marqueePage = document.querySelector("#marqueePage");
+  const awards = document.querySelector(".awards-track");
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   );
@@ -50,7 +50,6 @@ import { initLanyards } from "./lanyards.js";
   let touchY = 0;
 
   const taste = initTaste(() => playbackState);
-  const { marqueeTracks } = taste;
   initSkills();
   const { lanyards, animateLanyards } = initLanyards(reducedMotion);
 
@@ -95,7 +94,14 @@ import { initLanyards } from "./lanyards.js";
   };
 
   const positionTastePage = () => {
-    tastePage.style.top = `${progressToScroll(VIDEO_START) - track.offsetTop}px`;
+    const height = track.offsetHeight;
+    const travel = height - window.innerHeight;
+    const top = travel * VIDEO_START;
+    tastePage.style.top = `${top}px`;
+    // Keep awards pinned behind My Taste until the last frame of the story.
+    awards.classList.add("is-staged");
+    awards.style.setProperty("--lift", `${travel - top}px`);
+    awards.style.setProperty("--overlap", `${height - top}px`);
   };
 
   const showVideo = (video) => {
@@ -272,24 +278,12 @@ import { initLanyards } from "./lanyards.js";
     download.style.pointerEvents =
       downloadState.visibility > 0.7 ? "auto" : "none";
 
-    const galleryVisibility =
-      playbackState === "ended" &&
-      performance.now() - tasteEnteredAt >= TASTE_SETTLE_MS ? 1 : 0;
-    const tasteVisibility = playbackState === "ended" ? 1 : 0;
-    const galleryProgress = smoothstep(
-      range(progress, GALLERY_START, 1),
-    );
-    const travel = stage.clientWidth * 0.52;
-    marqueeTracks.forEach((track, index) => {
-      const setWidth = track.querySelector(".marquee-set")?.offsetWidth || 0;
-      const direction = index === 0 ? 1 : -1;
-      const offset =
-        -setWidth + direction * mix(-travel / 2, travel / 2, galleryProgress);
-      track.style.transform = `translate3d(${offset}px, 0, 0)`;
-    });
-    tastePage.style.opacity = String(tasteVisibility);
-    marqueePage.style.opacity = String(galleryVisibility);
+    const settled = playbackState === "ended" &&
+      performance.now() - tasteEnteredAt >= TASTE_SETTLE_MS;
+    tastePage.style.opacity = playbackState === "ended" ? "1" : "0";
     const stageRect = tastePage.getBoundingClientRect();
+    awards.classList.toggle("is-ready", settled);
+    revealAwards(settled, stageRect.bottom);
     taste.setVisible(
       Number(getComputedStyle(tastePage).opacity) > 0.01 &&
         stageRect.bottom > 0 && stageRect.top < innerHeight,
@@ -427,7 +421,6 @@ import { initLanyards } from "./lanyards.js";
     renderedProgress = VIDEO_START;
     render(VIDEO_START);
     taste.showTasteEffect();
-    taste.loadMarqueeImages();
     setTimeout(() => stage.classList.remove("is-taste-transitioning"), 1700);
   });
 
@@ -483,17 +476,20 @@ import { initLanyards } from "./lanyards.js";
   window.addEventListener("touchmove", handleTouchMove, {
     passive: false,
   });
+  const skipToSection = (target) => {
+    // Direct navigation skips the scroll lock used during video playback.
+    playbackState = "ended";
+    tasteEnteredAt = performance.now() - TASTE_SETTLE_MS;
+    targetProgress = renderedProgress = 1;
+    document.querySelector(target).scrollIntoView();
+    taste.showTasteEffect();
+  };
+
   intro.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      // Direct navigation skips the scroll lock used during video playback.
-      playbackState = "ended";
-      tasteEnteredAt = performance.now() - TASTE_SETTLE_MS;
-      targetProgress = renderedProgress = 1;
-      document.querySelector(link.hash).scrollIntoView();
-      taste.loadMarqueeImages();
-      taste.showTasteEffect();
+      skipToSection(link.hash);
     });
   });
   window.addEventListener("scroll", updateTargetProgress, { passive: true });
@@ -510,6 +506,8 @@ import { initLanyards } from "./lanyards.js";
 
   updateConnectorGeometry();
   positionTastePage();
+  window.addEventListener("load", positionTastePage, { once: true });
+  if (location.hash === "#awards") skipToSection(location.hash);
   lanyards.forEach((controller) => controller.resize());
   updateTargetProgress();
   animationLoop();

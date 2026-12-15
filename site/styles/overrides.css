@@ -99,8 +99,7 @@
   .intro-ui,
   .cursor,
   .video-layer,
-  .taste-page,
-  .marquee-page {
+  .taste-page {
     display: none;
   }
 

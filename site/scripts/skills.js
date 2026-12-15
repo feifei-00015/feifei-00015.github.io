@@ -1,6 +1,6 @@
 export function initSkills() {
   const serviceRevealElements = [
-    ...document.querySelectorAll("[data-service-reveal]"),
+    ...document.querySelectorAll("[data-service-reveal], .awards li"),
   ];
   const servicesObserver = new IntersectionObserver(
     (entries) => {
