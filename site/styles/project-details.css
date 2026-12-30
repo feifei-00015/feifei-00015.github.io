@@ -355,29 +355,42 @@
 }
 
 .prompt-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: center;
-  min-height: 0;
-  padding: clamp(108px, 10vw, 176px) 6vw 6vw;
-  gap: 4vw;
-  background: radial-gradient(ellipse at 80% 42%, #4b2d1d, #180e0c 72%);
+  min-height: clamp(54vw, 90svh, 76vw);
+  padding-bottom: 4vw;
+  background: #150c0b;
 }
-.prompt-hero .mood-detail__title { font-size: min(5.5vw, 110px); }
-.prompt-intro .mood-detail__lead { margin: 24px 0; font-size: clamp(17px, 1.3vw, 23px); }
-.prompt-intro .project-actions a { border-color: #fff9ef80; }
-.prompt-intro .project-actions a:first-child { background: #f4eadb; color: #291c11; }
-.prompt-intro .project-actions a:hover { background: #e8702a; color: #180e0c; }
+.prompt-hero .mood-detail__video {
+  height: min(100%, 65vw);
+  object-position: center 25%;
+  mask-image: linear-gradient(#000 73%, transparent);
+}
+.prompt-hero .mood-detail__hero-shade {
+  background: linear-gradient(transparent 59%, #140807b0);
+}
+@media (max-width: 1050px), (max-height: 650px) {
+  .prompt-hero { min-height: 0; padding: calc(min(57vw, 92svh) + 56px) 6vw 7vw; }
+  .prompt-hero .mood-detail__video {
+    top: 56px;
+    height: min(65vw, 100svh);
+    mask-image: linear-gradient(transparent, #000 8%, #000 73%, transparent);
+  }
+}
+
+.prompt-film { margin-bottom: clamp(32px, 4vw, 68px); }
 .prompt-film video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 14px;
+  margin-top: 24px;
+  border-radius: 10px;
   background: #100d0b;
-  box-shadow: 0 12px 40px #0004;
 }
-@media (max-width: 900px) {
-  .prompt-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 94px 6vw 36px; }
-  .prompt-hero .mood-detail__title { font-size: 13vw; }
-  .prompt-intro .mood-detail__lead { margin: 16px 0; }
+.prompt-gallery .gallery-grid button:first-child {
+  grid-column: 1 / -1;
+  width: min(100%, 900px);
+  justify-self: center;
+}
+.prompt-gallery .gallery-grid button:first-child img { aspect-ratio: auto; }
+@media (min-width: 961px) {
+  .prompt-gallery .gallery-grid button:nth-last-child(-n+2) { grid-column: span 3; }
 }

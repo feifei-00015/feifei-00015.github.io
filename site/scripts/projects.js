@@ -42,7 +42,7 @@ viewer.onclick = (event) => {
   if (event.target === viewer) viewer.close();
 };
 detail.onclose = () => {
-  content.querySelector("video")?.pause();
+  content.querySelectorAll("video").forEach((video) => video.pause());
   content.replaceChildren();
   document.body.classList.remove("mood-detail-open");
 };
@@ -71,7 +71,7 @@ function buildGallery(images) {
     card.setAttribute("aria-label", "放大查看 · " + label);
     const image = new Image();
     image.alt = label;
-    image.loading = "lazy";
+    image.loading = images === galleries.prompt && index === 0 ? "eager" : "lazy";
     image.decoding = "async";
     image.src = src;
     const caption = document.createElement("span");
@@ -92,13 +92,13 @@ function openProject(key) {
   content.querySelectorAll("img[data-src]").forEach((image) => {
     image.src = image.dataset.src;
   });
-  const video = content.querySelector("video");
+  const video = content.querySelector(".mood-detail__video");
   if (video) video.poster = video.dataset.poster;
   buildGallery(galleries[key]);
   document.body.classList.add("mood-detail-open");
   detail.showModal();
   detail.scrollTop = 0;
-  if (!video?.controls && !reducedMotion.matches && !navigator.connection?.saveData) {
+  if (!reducedMotion.matches && !navigator.connection?.saveData) {
     video?.play().catch(() => {});
   }
 }

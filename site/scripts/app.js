@@ -1,6 +1,6 @@
 import { clamp, mix, range, smoothstep } from "./math.js";
 import { initTaste } from "./taste.js";
-import "./projects.js?v=prompt7";
+import "./projects.js?v=prompt8";
 import { revealAwards } from "./awards.js";
 import { initSkills } from "./skills.js";
 import { initLanyards } from "./lanyards.js";

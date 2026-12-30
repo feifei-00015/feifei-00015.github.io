@@ -17,7 +17,7 @@
 
     <link rel="stylesheet" href="./styles/base.css" />
     <link rel="stylesheet" href="./styles/taste.css" />
-    <link rel="stylesheet" href="./styles/project-details.css?v=prompt7" />
+    <link rel="stylesheet" href="./styles/project-details.css?v=prompt8" />
     <link rel="stylesheet" href="./styles/awards.css?v=2" />
     <link rel="stylesheet" href="./styles/projects.css" />
     <link rel="stylesheet" href="./styles/skills.css" />
@@ -647,20 +647,24 @@
 
     <template id="prompt-content">
       <header class="mood-detail__hero prompt-hero">
-        <div class="prompt-intro">
-          <span class="mood-detail__eyebrow">DESKTOP TOOL · macOS / Windows</span>
-          <h2 class="mood-detail__title">PromptShelf</h2>
-          <p class="mood-detail__lead">一条提示词改了七八遍，还能找到最好用的那一版吗？沿版本树回到旧稿，换一组写作要求，再把新组合定时发给 AI。</p>
-          <div class="project-actions">
-            <a href="https://github.com/feifei-00015/PromptShelf" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://github.com/feifei-00015/PromptShelf/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版 ↗</a>
+        <video
+          class="mood-detail__video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          src="./media/prompt-loop.mp4"
+          data-poster="./media/prompt-poster.webp"
+          aria-hidden="true"
+        ></video>
+        <div class="mood-detail__hero-shade" aria-hidden="true"></div>
+        <div class="mood-detail__hero-copy">
+          <div>
+            <span class="mood-detail__eyebrow">PROMPT MANAGEMENT · 2026</span>
+            <h2 class="mood-detail__title">PromptShelf</h2>
           </div>
+          <p class="mood-detail__lead">一条好用的提示词，往往改过很多次。PromptShelf 把每次修改留在版本树上，让你随时找回旧写法，把好用的片段拼进新任务。</p>
         </div>
-        <figure class="prompt-film">
-          <video controls playsinline preload="none" aria-label="PromptShelf 功能演示，中文配音"
-            data-poster="https://feifei-00015.github.io/PromptShelf/demo-cover.jpg"
-            src="https://feifei-00015.github.io/PromptShelf/PromptShelf-Demo-zh-CN.mp4"></video>
-        </figure>
       </header>
 
       <div class="mood-detail__body">
@@ -683,10 +687,19 @@
               <div><dt>存储方式</dt><dd>提示词与历史版本保存在本机，支持跨设备同步</dd></div>
               <div><dt>定时任务</dt><dd>仅在设置任务的电脑上运行，请保持电脑唤醒、应用开启。可在卡片中查看投递结果。</dd></div>
             </dl>
-
+            <div class="project-actions">
+              <a href="https://github.com/feifei-00015/PromptShelf" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://github.com/feifei-00015/PromptShelf/releases/latest" target="_blank" rel="noopener noreferrer">下载最新版 ↗</a>
+            </div>
           </section>
         </div>
-        <section class="project-gallery">
+        <section class="prompt-film">
+          <h3>功能演示 <span>Demo</span></h3>
+          <video controls playsinline preload="none" aria-label="PromptShelf 功能演示，中文配音"
+            poster="https://feifei-00015.github.io/PromptShelf/demo-cover.jpg"
+            src="https://feifei-00015.github.io/PromptShelf/PromptShelf-Demo-zh-CN.mp4"></video>
+        </section>
+        <section class="project-gallery prompt-gallery">
           <h3>界面与示例 <span>Gallery</span></h3>
           <div class="gallery-grid"></div>
         </section>
@@ -709,6 +722,6 @@
       </figure>
     </dialog>
 
-    <script type="module" src="./scripts/app.js?v=prompt7"></script>
+    <script type="module" src="./scripts/app.js?v=prompt8"></script>
   </body>
 </html>
