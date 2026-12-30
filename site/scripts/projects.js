@@ -98,13 +98,6 @@ function openProject(key) {
   document.body.classList.add("mood-detail-open");
   detail.showModal();
   detail.scrollTop = 0;
-  const chapter = content.querySelector("[data-seek]");
-  if (chapter && video) {
-    chapter.onclick = () => {
-      video.currentTime = Number(chapter.dataset.seek);
-      video.play().catch(() => video.focus());
-    };
-  }
   if (!video?.controls && !reducedMotion.matches && !navigator.connection?.saveData) {
     video?.play().catch(() => {});
   }

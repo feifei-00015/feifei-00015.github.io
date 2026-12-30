@@ -376,21 +376,8 @@
   background: #100d0b;
   box-shadow: 0 12px 40px #0004;
 }
-.prompt-film figcaption {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.prompt-film a { color: inherit; text-decoration: none; }
-.prompt-film button { color: #ffbd81; font: inherit; border: 0; background: none; cursor: pointer; }
-.prompt-film :is(a, button):hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 900px) {
   .prompt-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 94px 6vw 36px; }
   .prompt-hero .mood-detail__title { font-size: 13vw; }
   .prompt-intro .mood-detail__lead { margin: 16px 0; }
-  .prompt-film figcaption { font-size: 13px; }
 }
