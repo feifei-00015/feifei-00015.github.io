@@ -19,6 +19,7 @@ const galleries = {
     ["./media/story-path.webp", "内置示例 · 回看一条故事线"],
   ],
   prompt: [
+    ["./media/prompt-delivery.png", "定时投递 · 选择会话、平台与发送频率"],
     ["./media/prompt-version-tree.webp", "从周报模板创建版本分支"],
     ["./media/prompt-diff.webp", "逐行对照两个版本"],
     ["./media/prompt-split.webp", "并排编辑多条提示词"],
@@ -97,7 +98,14 @@ function openProject(key) {
   document.body.classList.add("mood-detail-open");
   detail.showModal();
   detail.scrollTop = 0;
-  if (!reducedMotion.matches && !navigator.connection?.saveData) {
+  const chapter = content.querySelector("[data-seek]");
+  if (chapter && video) {
+    chapter.onclick = () => {
+      video.currentTime = Number(chapter.dataset.seek);
+      video.play().catch(() => video.focus());
+    };
+  }
+  if (!video?.controls && !reducedMotion.matches && !navigator.connection?.saveData) {
     video?.play().catch(() => {});
   }
 }

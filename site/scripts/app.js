@@ -1,6 +1,6 @@
 import { clamp, mix, range, smoothstep } from "./math.js";
 import { initTaste } from "./taste.js";
-import "./projects.js";
+import "./projects.js?v=prompt7";
 import { revealAwards } from "./awards.js";
 import { initSkills } from "./skills.js";
 import { initLanyards } from "./lanyards.js";
@@ -507,6 +507,10 @@ import { initLanyards } from "./lanyards.js";
   updateConnectorGeometry();
   positionTastePage();
   window.addEventListener("load", positionTastePage, { once: true });
+  if (location.hash === "#promptshelf") {
+    skipToSection("#roundCarouselPage");
+    document.querySelector('[data-project="prompt"]').click();
+  }
   if (location.hash === "#awards") skipToSection(location.hash);
   lanyards.forEach((controller) => controller.resize());
   updateTargetProgress();
